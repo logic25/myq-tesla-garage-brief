@@ -1,0 +1,177 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Auto-opening a myQ garage for a Tesla Model Y without HomeLink</title>
+<meta name="description" content="Research brief: can a Chamberlain myQ garage door open automatically when a 2023 Tesla Model Y with no HomeLink pulls into the driveway?">
+<style>
+  :root { --ink:#1d2330; --muted:#5b6475; --line:#e3e6ec; --bg:#f6f7f9; --card:#fff; --accent:#1f5fbf; --good:#0f7a4a; --warn:#9a5b00; }
+  * { box-sizing: border-box; }
+  body { margin:0; background:var(--bg); color:var(--ink); font:16px/1.55 -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif; }
+  main { max-width: 860px; margin: 0 auto; padding: 20px 16px 48px; }
+  header { margin-bottom: 16px; }
+  h1 { font-size: 1.6rem; line-height:1.25; margin: 0 0 6px; }
+  .meta { color: var(--muted); font-size: .9rem; }
+  h2 { font-size: 1.25rem; margin: 32px 0 10px; padding-bottom: 6px; border-bottom: 2px solid var(--line); }
+  h3 { font-size: 1.05rem; margin: 20px 0 6px; }
+  section, .rec { background: var(--card); border: 1px solid var(--line); border-radius: 12px; padding: 16px 18px; margin: 14px 0; }
+  .rec { border-left: 6px solid var(--good); }
+  .rec h2 { margin-top: 0; border: 0; padding: 0; }
+  a { color: var(--accent); word-break: break-word; }
+  ul, ol { padding-left: 1.25rem; }
+  li { margin: 4px 0; }
+  .tablewrap { overflow-x: auto; -webkit-overflow-scrolling: touch; }
+  table { border-collapse: collapse; width: 100%; font-size: .93rem; min-width: 560px; }
+  th, td { border: 1px solid var(--line); padding: 8px 10px; text-align: left; vertical-align: top; }
+  th { background: #eef1f6; }
+  .tag { display:inline-block; font-size:.78rem; font-weight:600; padding: 1px 8px; border-radius: 999px; background:#e8f5ee; color: var(--good); }
+  .tag.warn { background:#fff3df; color: var(--warn); }
+  .small { font-size: .9rem; color: var(--muted); }
+  sup a { text-decoration: none; font-size: .75rem; padding: 0 1px; }
+  @media (max-width: 640px) {
+    table, thead, tbody, tr, th, td { display: block; min-width: 0; }
+    thead { display: none; }
+    table { border: 0; }
+    tr { border: 1px solid var(--line); border-radius: 10px; margin: 0 0 10px; padding: 6px 10px; }
+    td { border: 0; padding: 3px 0; }
+    td:first-child { font-weight: 600; }
+    td[data-label]::before { content: attr(data-label) ": "; color: var(--muted); font-weight: 600; }
+  }
+  footer { color: var(--muted); font-size: .85rem; margin-top: 28px; }
+  @media (max-width: 480px) { h1 { font-size: 1.35rem; } section, .rec { padding: 14px; } }
+</style>
+</head>
+<body>
+<main>
+<header>
+  <h1>Auto-opening a myQ garage for a Tesla Model Y without HomeLink</h1>
+  <div class="meta">Research brief · East Meadow, NY · Prepared Dec 30, 2026 · Sources linked inline and listed at the bottom</div>
+</header>
+
+<div class="rec">
+  <h2>Recommendation</h2>
+  <p><strong>Use Tesla's official myQ Connected Garage.</strong> It works on <em>every</em> Model Y, whether or not the car has HomeLink, and it opens the door automatically as you arrive and closes it as you leave.<sup><a href="#s1">1</a><a href="#s2">2</a></sup> There's nothing to install or maintain: you link your myQ account from the car's touchscreen. It starts with a 30-day free trial that needs no credit card, then costs $45 a year, $179 for 5 years, or $299 for 10 years.<sup><a href="#s1">1</a></sup> One plan is tied to your myQ account, so it can cover your other Tesla too.<sup><a href="#s1">1</a></sup></p>
+  <p><strong>Cheapest workable path:</strong> start the free trial from the Model Y (garage icon → Link myQ Account) and see how reliably it opens on your driveway. If you don't want any subscription, the next-best option is a local controller (ratgdo, about $62, or Konnected blaQ, about $73) plus Home Assistant. That route needs a hub that's always on and some setup and upkeep, which cuts against keeping things low-maintenance.<sup><a href="#s8">8</a><a href="#s9">9</a></sup></p>
+  <p class="small">Before buying any local controller, check the opener's learn-button color. A round yellow button means Security+ 2.0, which ratgdo and blaQ support. A round white button means Security+ 3.0 (2025 and newer), which neither supports.<sup><a href="#s10">10</a><a href="#s11">11</a></sup></p>
+</div>
+
+<h2>Options at a glance</h2>
+<section>
+<div class="tablewrap">
+<table>
+  <thead><tr><th>Option</th><th>Cost</th><th>Effort / upkeep</th><th>Auto-opens on arrival?</th><th>Verdict</th></tr></thead>
+  <tbody>
+    <tr><td data-label="Option"><strong>Tesla myQ Connected Garage</strong></td><td data-label="Cost">Free 30-day trial, then $45/yr, $179/5 yr or $299/10 yr<sup><a href="#s1">1</a></sup></td><td data-label="Effort / upkeep">Low: link accounts on the touchscreen, no hardware</td><td data-label="Auto-opens on arrival?">Yes, with adjustable geofence distance<sup><a href="#s2">2</a></sup></td><td data-label="Verdict"><span class="tag">Recommended</span></td></tr>
+    <tr><td data-label="Option">myQ phone app geofence / iPhone automations</td><td data-label="Cost">$0</td><td data-label="Effort / upkeep">Low</td><td data-label="Auto-opens on arrival?">No. The myQ app's location features close the door or send alerts, and myQ doesn't support Siri Shortcuts<sup><a href="#s5">5</a><a href="#s14">14</a><a href="#s15">15</a></sup></td><td data-label="Verdict"><span class="tag warn">Doesn't auto-open</span></td></tr>
+    <tr><td data-label="Option">IFTTT location + myQ</td><td data-label="Cost">$0 (free tier)</td><td data-label="Effort / upkeep">Low</td><td data-label="Auto-opens on arrival?">Not found. IFTTT's location + myQ automations only close the door or switch the light<sup><a href="#s16">16</a></sup></td><td data-label="Verdict"><span class="tag warn">Doesn't auto-open</span></td></tr>
+    <tr><td data-label="Option">ratgdo / blaQ + Home Assistant</td><td data-label="Cost">~$62–$73 controller<sup><a href="#s8">8</a><a href="#s9">9</a></sup> + HA host (HA Green $199, or a spare Pi)<sup><a href="#s19">19</a></sup></td><td data-label="Effort / upkeep">Medium–high: wiring, a hub that's always on, updates</td><td data-label="Auto-opens on arrival?">Yes, with a phone-zone or Tesla presence trigger</td><td data-label="Verdict">Best no-subscription DIY route, if the opener is Security+ 2.0</td></tr>
+    <tr><td data-label="Option">Wi-Fi relay (Shelly/Meross) on wall-button terminals</td><td data-label="Cost">~$15–$50 + adapter</td><td data-label="Effort / upkeep">Medium: needs a Security+ 2.0 adapter or a wired-up spare remote</td><td data-label="Auto-opens on arrival?">Yes, with a hub or app automation</td><td data-label="Verdict">Works, but fiddlier than ratgdo on Security+ 2.0<sup><a href="#s17">17</a></sup></td></tr>
+    <tr><td data-label="Option">HomeLink retrofit (for comparison)</td><td data-label="Cost">About $350 installed by Tesla, per a third-party blog<sup><a href="#s21">21</a></sup></td><td data-label="Effort / upkeep">Service visit</td><td data-label="Auto-opens on arrival?">Yes</td><td data-label="Verdict">Ruled out by preference</td></tr>
+  </tbody>
+</table>
+</div>
+</section>
+
+<h2>1. myQ API access today</h2>
+<section>
+  <ul>
+    <li><strong>Locked down since late 2023.</strong> Chamberlain said it would "prevent unauthorized usage of our myQ ecosystem through third-party apps." Home Assistant removed its myQ integration in release 2023.12 (December 6, 2023) and recommended ratgdo instead.<sup><a href="#s3">3</a><a href="#s4">4</a></sup></li>
+    <li><strong>Only approved partners now.</strong> Chamberlain's current partner list includes Tesla and other carmakers, Amazon Key, Ring, IFTTT, Alarm.com, Vivint and Resideo. It lists Google Home, SmartThings, Hubitat, Apple HomeKit, and "Siri voice commands and shortcuts" as unsupported or discontinued.<sup><a href="#s5">5</a></sup> In December 2025 Chamberlain named its approved integrations as Alarm.com, Resideo, Ring, Vivint and IFTTT.<sup><a href="#s6">6</a></sup></li>
+    <li><strong>IFTTT is still a partner, but it won't open the door by location.</strong> IFTTT lists an "Open garage door" action for myQ.<sup><a href="#s22">22</a></sup> However, IFTTT's Location + myQ page only offers close-door and light actions for location triggers.<sup><a href="#s16">16</a></sup></li>
+    <li><strong>New terms from January 6, 2027.</strong> The revised myQ terms ban "scripts, bots, spiders or other automated mechanisms" without written consent, and say not to use Chamberlain hardware with equipment that isn't listed as compatible. A local controller wired to the opener could fall under that second rule if read literally, but no enforcement against owners was found.<sup><a href="#s7">7</a></sup></li>
+    <li><strong>Security+ 3.0 (late 2025) blocks aftermarket controllers.</strong> New openers with a round white learn button moved to wireless/BLE communication, so ratgdo, blaQ, Meross and Tailwind can't talk to them, and firmware can't fix that.<sup><a href="#s6">6</a><a href="#s11">11</a></sup></li>
+    <li><strong>Local workarounds still work on Security+ 2.0.</strong> ratgdo and Konnected blaQ wire to the opener's terminals and speak the Security+ protocol locally, with no myQ cloud involved. Both support yellow-button Security+ 2.0 openers, and neither supports white-button 3.0.<sup><a href="#s8">8</a><a href="#s9">9</a><a href="#s10">10</a><a href="#s11">11</a><a href="#s12">12</a></sup></li>
+    <li><strong>Meross and Shelly relays.</strong> A plain relay on the wall-button terminals doesn't work on Security+ 2.0, because the wall control sends digital signals rather than a simple contact closure. Meross says some Chamberlain/LiftMaster openers need an accessory, which it ships free once you tell it the learn-button color.<sup><a href="#s17">17</a><a href="#s18">18</a></sup> A common workaround is to wire the relay to a spare Security+ 2.0 remote's button.<sup><a href="#s17">17</a></sup> Meross MSG100 is about $43 on sale.<sup><a href="#s23">23</a></sup></li>
+  </ul>
+  <p class="small">Bottom line: the myQ cloud API isn't open to DIY or third-party apps. For automation outside Chamberlain's partners, the practical routes are Tesla's official integration or a local controller on the opener.</p>
+</section>
+
+<h2>2. Projects and features that bridge the garage to a Tesla</h2>
+<section>
+  <ul>
+    <li><strong>Tesla myQ Connected Garage (official).</strong> myQ lists all Model 3, Model Y and Cybertruck, plus 2021+ Model S/X, as compatible, in the US and Canada. It offers geofenced automatic open and close with an adjustable open distance, and it knows the door's state, so it won't close a door that's already open when you arrive.<sup><a href="#s1">1</a><a href="#s2">2</a></sup> A 2023 Model Y without HomeLink qualifies, because myQ says HomeLink isn't required.<sup><a href="#s1">1</a><a href="#s13">13</a></sup></li>
+    <li><strong>Home Assistant + Tesla Fleet API.</strong> The official Tesla Fleet integration needs a Tesla developer app and a publicly hosted public key. It can read vehicle location for presence-based automations.<sup><a href="#s24">24</a></sup></li>
+    <li><strong>Home Assistant + Teslemetry.</strong> Teslemetry is a paid Tesla API service with a Home Assistant integration. Its documented "open the garage when you arrive" example uses the <em>distance to arrival</em> sensor, which only works while the car is navigating to home.<sup><a href="#s25">25</a></sup> Its Bluetooth sensor can tell when the car is nearby, but it can take several minutes to notice the car has left.<sup><a href="#s25">25</a></sup></li>
+    <li><strong>Local Bluetooth detection.</strong> The community "Tesla BLE" integration for Home Assistant reports Bluetooth presence ("know when the car is nearby") with no Tesla cloud account or API. It needs a Bluetooth adapter or an ESPHome Bluetooth proxy near the garage.<sup><a href="#s26">26</a></sup></li>
+    <li><strong>Phone location.</strong> The Home Assistant companion app reports zone enter/exit from the phone, which can trigger a garage automation.<sup><a href="#s27">27</a></sup></li>
+    <li><strong>iPhone Shortcuts on Bluetooth/CarPlay connect.</strong> A Shortcuts automation can run when the iPhone connects to the car's Bluetooth or CarPlay, and it can be set to run without asking.<sup><a href="#s28">28</a></sup> But myQ doesn't support Siri shortcuts,<sup><a href="#s5">5</a></sup> so this only helps if it triggers a local controller (for example through Home Assistant), not myQ directly. Connecting to the car also happens when you leave, so it needs a location check.</li>
+  </ul>
+</section>
+
+<h2>3. DIY options, ranked by cost and effort</h2>
+<section>
+  <ol>
+    <li><strong>Zero-cost: myQ app geofence, Smart Alerts, iPhone automations.</strong> Not a real auto-open. myQ app notifications "only provide alerts and do not control device actions."<sup><a href="#s15">15</a></sup> Third-party guides report that myQ's phone geofencing only auto-closes or alerts, not auto-opens.<sup><a href="#s14">14</a></sup> iPhone automations can't reach myQ because Siri Shortcuts aren't supported.<sup><a href="#s5">5</a></sup> At best, this gets you a notification to tap when you arrive.</li>
+    <li><strong>Tesla myQ Connected Garage (paid, official).</strong> Lowest effort and no new hardware. Free for 30 days, then from $45 a year. Depends on the cloud, the garage Wi-Fi and the car's connection.<sup><a href="#s1">1</a><a href="#s2">2</a><a href="#s13">13</a></sup></li>
+    <li><strong>ratgdo (~$62) or blaQ (~$73) + Home Assistant.</strong> Wire three leads to the opener, run ESPHome firmware, and add it to Home Assistant, which discovers it locally.<sup><a href="#s8">8</a><a href="#s9">9</a><a href="#s12">12</a></sup> Trigger on arrival with the phone's home zone, Tesla Fleet location, or local Tesla Bluetooth presence.<sup><a href="#s24">24</a><a href="#s26">26</a><a href="#s27">27</a></sup> Home Assistant Green is $199.<sup><a href="#s19">19</a></sup> Only for Security+ 2.0/1.0 openers.<sup><a href="#s10">10</a></sup></li>
+    <li><strong>Cheap Wi-Fi relay on the wall-button terminals.</strong> On Security+ 2.0 this needs an adapter or a relay wired to a spare remote. A button-pusher box that presses your own remote, such as Third Reality's Matter controller (about $44–$50), also works regardless of Security+ version but still needs a hub.<sup><a href="#s17">17</a><a href="#s20">20</a></sup></li>
+  </ol>
+  <p class="small">Given the preference to avoid infrastructure that needs upkeep, option 2 wins: it's a subscription, but nothing at home to maintain.</p>
+</section>
+
+<h2>4. Security and reliability caveats</h2>
+<section>
+  <ul>
+    <li><strong>False opens / driving past.</strong> Any geofence can fire when you drive by home without stopping. Keep the open distance short. myQ's in-car geofence lets you set the distance,<sup><a href="#s2">2</a></sup> and on Hyundai's version of the same feature it's adjustable from 25 to 300 ft.<sup><a href="#s29">29</a></sup></li>
+    <li><strong>GPS accuracy and latency.</strong> myQ notes that a weak GPS signal makes the door beep and flash before closing as a safety precaution.<sup><a href="#s1">1</a></sup> One owner reported auto-open failing after working since December 2024: the countdown reached the door, then started counting back up.<sup><a href="#s30">30</a></sup> Cloud-based triggers add internet and server delay.</li>
+    <li><strong>Cloud outages.</strong> Tesla myQ Connected Garage depends on myQ's cloud, the garage Wi-Fi and the car's connectivity.<sup><a href="#s13">13</a></sup> Local controllers like ratgdo keep working on the home network without the myQ cloud.<sup><a href="#s12">12</a></sup> Keep a remote or keypad as backup either way.</li>
+    <li><strong>Tesla Fleet API cost and limits.</strong> Tesla gives a $10 monthly discount, and accounts without a payment method are capped at $0 after that discount. Rate limits are 60 requests/minute for data, 3 wakes/minute and 30 commands/minute per device.<sup><a href="#s31">31</a></sup> Personal use can stay within the free credit, but frequent polling or waking the car uses it up, and it needs a developer app plus a hosted key.<sup><a href="#s24">24</a><a href="#s31">31</a></sup></li>
+    <li><strong>Door left open.</strong> Turn on myQ's "left open" notifications and reminders,<sup><a href="#s15">15</a></sup> and consider a scheduled close or an auto-close timer. ratgdo can set and watch the opener's own close timer on Security+ 2.0.<sup><a href="#s12">12</a></sup></li>
+    <li><strong>Auto-close safety.</strong> Only use auto-close on a door with working safety sensors and auto-reverse. Tesla advises against using Smart Garage with doors that lack safety stop and reverse features.<sup><a href="#s13">13</a></sup> Auto-open also means the door can open when nobody is watching it, so keep the trigger tight.</li>
+    <li><strong>Terms.</strong> From January 6, 2027, myQ's terms restrict unapproved automated access and non-listed compatible equipment.<sup><a href="#s7">7</a></sup> The official Tesla integration isn't affected by this.</li>
+  </ul>
+</section>
+
+<h2>What couldn't be verified</h2>
+<section>
+  <ul>
+    <li>The opener's Security+ version. It depends on the learn-button color, which wasn't available for this brief.</li>
+    <li>Tesla's own owner's manual and shop pages couldn't be loaded for this research, so Tesla-side details come from myQ's pages and a November 2026 guide that cites the manual.<sup><a href="#s13">13</a></sup></li>
+    <li>The HomeLink retrofit price (about $350 installed) comes from a third-party blog, not Tesla.<sup><a href="#s21">21</a></sup></li>
+    <li>Whether IFTTT could be made to open a myQ door on arrival through some other trigger. Its Location + myQ listing shows only close and light actions.<sup><a href="#s16">16</a></sup></li>
+  </ul>
+</section>
+
+<h2 id="sources">Sources</h2>
+<section>
+  <ol>
+    <li id="s1"><a href="https://support.chamberlaingroup.com/s/article/myQ-Tesla-Frequently-Asked-Questions-FAQs">Chamberlain support: myQ + Tesla FAQ</a> (compatible models, prices, trial, multiple Teslas, HomeLink note, GPS beeping)</li>
+    <li id="s2"><a href="https://www.myq.com/auto/tesla">myQ: Tesla In-Vehicle Garage Control</a> (automatic open/close, adjustable geofence distance, knows door state)</li>
+    <li id="s3"><a href="https://www.home-assistant.io/blog/2023/11/06/removal-of-myq-integration/">Home Assistant blog: Removal of MyQ integration</a> (Nov 6, 2023)</li>
+    <li id="s4"><a href="https://arstechnica.com/gadgets/2023/11/chamberlain-blocks-smart-garage-door-opener-from-working-with-smart-homes/">Ars Technica: Chamberlain blocks smart garage door opener from working with smart homes</a> (Nov 7, 2023)</li>
+    <li id="s5"><a href="https://support.partner.liftmaster.com/s/article/myQ-Integrations-Supported-Partners-and-Platforms">LiftMaster partner support: myQ supported and unsupported integrations</a></li>
+    <li id="s6"><a href="https://www.theverge.com/tech/839294/chamberlain-myq-garage-door-opener-update-blocks-aftermarket-controllers">The Verge: Chamberlain blocks smart home integrations with its garage door openers — again</a> (Dec 5, 2025)</li>
+    <li id="s7"><a href="https://localsmarthomeguide.com/articles/chamberlain-myq-terms-2027-data-license-home-assistant/">Local Smart Home Guide: myQ terms of service 2027</a> (Dec 12, 2026)</li>
+    <li id="s8"><a href="https://ratcloud.llc/products/ratgdo32">ratcloud: ratgdo32 ($62, compatibility list)</a></li>
+    <li id="s9"><a href="https://konnected.io/products/smart-garage-door-opener-blaq-myq-alternative">Konnected: GDO blaQ</a></li>
+    <li id="s10"><a href="https://raw.githubusercontent.com/ratgdo/esphome-ratgdo/main/README.md">ratgdo ESPHome firmware README</a> (learn-button table; white = Security+ 3.0 not supported)</li>
+    <li id="s11"><a href="https://support.konnected.io/security-3.0-and-white-learn-button-garage-openers">Konnected support: Security+ 3.0 and white learn button openers</a></li>
+    <li id="s12"><a href="https://paulwieland.github.io/ratgdo/01_features.html">ratgdo features and compatibility chart</a></li>
+    <li id="s13"><a href="https://gettesla.com/articles/tesla-garage-door-opener-homelink-vs-myq-and-how-to-set-up-each">GetTesla: HomeLink vs myQ</a> (Nov 17, 2026, citing Tesla's manual)</li>
+    <li id="s14"><a href="https://royalgaragedoorrepairs.com/blog/garage-door-geofencing/">Royal Garage Door Repairs: Garage door geofencing guide</a> (May 2026)</li>
+    <li id="s15"><a href="https://support.partner.liftmaster.com/s/article/How-to-Create-or-Delete-a-Notification-for-a-myQ-Account">myQ app: create and manage notifications</a></li>
+    <li id="s16"><a href="https://ifttt.com/connect/location/myq_devices">IFTTT: Location to myQ integrations</a></li>
+    <li id="s17"><a href="https://hometechhacker.com/diy-garage-door-opener-w-security-2-0-gdos/">HomeTechHacker: DIY garage door opener with Security+ 2.0</a> (updated Jan 2025)</li>
+    <li id="s18"><a href="https://www.meross.com/en-gc/compatibility-check/garage-door-opener">Meross: garage door opener compatibility check</a></li>
+    <li id="s19"><a href="https://www.nabucasa.com/news/2026-01-08-green-pricing-change/">Nabu Casa: Home Assistant Green pricing ($199)</a></li>
+    <li id="s20"><a href="https://www.thirdreality.com/products/smart-garage-door-opener">ThirdReality: Smart Garage Door Opener (Matter, remote button pusher)</a></li>
+    <li id="s21"><a href="https://getproxly.com/blog/tesla-homelink-module-1114984-00-b/">Proxly blog: Tesla HomeLink module cost and install</a> (third-party)</li>
+    <li id="s22"><a href="https://ifttt.com/connect/beam/myq_devices">IFTTT: beam and myQ integrations</a> (lists "Open garage door" action)</li>
+    <li id="s23"><a href="https://shop.meross.com/products/smart-wifi-garage-door-opener">Meross store: MSG100</a></li>
+    <li id="s24"><a href="https://www.home-assistant.io/integrations/tesla_fleet/">Home Assistant: Tesla Fleet integration</a></li>
+    <li id="s25"><a href="https://www.home-assistant.io/integrations/teslemetry/">Home Assistant: Teslemetry integration</a></li>
+    <li id="s26"><a href="https://github.com/yoziru/ha-tesla-ble">GitHub: Tesla BLE for Home Assistant</a></li>
+    <li id="s27"><a href="https://companion.home-assistant.io/docs/core/location/">Home Assistant Companion docs: Location</a></li>
+    <li id="s28"><a href="https://www.digitaltrends.com/phones/how-to-choose-what-iphone-plays-in-the-car/">Digital Trends: iPhone Bluetooth/CarPlay connect automations</a></li>
+    <li id="s29"><a href="https://support.chamberlaingroup.com/s/article/Hyundai-myQ-Connected-Garage-Geofence-Settings">Chamberlain support: Hyundai + myQ Connected Garage geofence settings</a></li>
+    <li id="s30"><a href="https://www.reddit.com/r/myq/comments/1o7aa1h/my_q_garage_door_stopped_auto_opening_when_my/">Reddit r/myq: myQ stopped auto-opening when Tesla is within range</a></li>
+    <li id="s31"><a href="https://developer.tesla.com/docs/fleet-api/billing-and-limits">Tesla Fleet API: Billing and Limits</a></li>
+    <li><a href="https://support.chamberlaingroup.com/s/article/Determine-the-Color-of-the-Learn-Button-on-Your-Garage-Door-Opener">Chamberlain support: identify the learn button color</a> (round yellow = Security+ 2.0, 2011–2025; round white = Security+ 3.0, 2025–present)</li>
+  </ol>
+</section>
+
+<footer>Prices and features as listed by the linked sources on Dec 30, 2026. Check current pricing before buying.</footer>
+</main>
+</body>
+</html>
